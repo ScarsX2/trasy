@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <g fill="none" stroke="#38bdf8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <!-- bus -->
+    <rect x="80" y="130" width="180" height="120" rx="20"/>
+    <circle cx="115" cy="270" r="20" fill="#38bdf8" stroke="none"/>
+    <circle cx="225" cy="270" r="20" fill="#38bdf8" stroke="none"/>
+    <line x1="100" y1="170" x2="240" y2="170"/>
+    <!-- train -->
+    <rect x="252" y="280" width="180" height="120" rx="20"/>
+    <circle cx="287" cy="420" r="20" fill="#4ade80" stroke="none"/>
+    <circle cx="397" cy="420" r="20" fill="#4ade80" stroke="none"/>
+    <line x1="272" y1="320" x2="412" y2="320"/>
+  </g>
+  <text x="256" y="490" text-anchor="middle" fill="#f1f5f9" font-family="system-ui, sans-serif" font-size="44" font-weight="700">Trasy</text>
+</svg>

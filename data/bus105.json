@@ -1,0 +1,49 @@
+{
+  "_comment": "Bus 105 Lubin (MZK). Źródło: rozkladzik.pl. Format godzin HH:MM (24h). Schemat per dzień tygodnia; brakujący klucz dnia → fallback do 'weekday' (jeśli istnieje).",
+  "line": "105",
+  "valid_from": "2026-06-02",
+  "valid_until": null,
+  "source_urls": {
+    "toLubin_monday": "https://www.m2.rozkladzik.pl/lubin/rozklad_jazdy.html?l=105&d=0&b=15&dt=0",
+    "toGorzelin_monday": "https://www.m2.rozkladzik.pl/lubin/rozklad_jazdy.html?l=105&d=1&b=4&dt=0"
+  },
+  "live_search": {
+    "base": "https://www.m2.rozkladzik.pl/lubin/rozklad_jazdy.html",
+    "toLubin":    { "d": 0, "b": 15, "stop": "Gorzelin Pętla" },
+    "toGorzelin": { "d": 1, "b": 4,  "stop": "Lubin Kościuszki/Paderewskiego" }
+  },
+  "directions": {
+    "toLubin": {
+      "label": "Gorzelin → Lubin (KGHM Pętla)",
+      "stop_from": "Gorzelin Pętla",
+      "stop_to": "Lubin KGHM - Pętla 01",
+      "travel_minutes": 25,
+      "_note": "travel_minutes to szacunek, do kalibracji po pierwszych przejazdach",
+      "schedule": {
+        "monday":    ["06:03", "07:13", "09:48", "14:18", "17:23", "20:18"],
+        "tuesday":   ["06:03", "07:13", "09:48", "14:18", "17:23", "20:18"],
+        "wednesday": ["06:03", "07:13", "09:48", "14:18", "17:23", "20:18"],
+        "thursday":  ["06:03", "07:13", "09:48", "14:18", "17:23", "20:18"],
+        "friday":    ["06:03", "07:13", "09:48", "14:18", "17:23", "20:18"],
+        "saturday":  ["09:48", "14:18", "17:18"],
+        "sunday":    ["14:18", "17:18"]
+      }
+    },
+    "toGorzelin": {
+      "label": "Lubin → Gorzelin",
+      "stop_from": "Lubin Kościuszki/Paderewskiego",
+      "stop_to": "Gorzelin Pętla",
+      "travel_minutes": 22,
+      "_note": "Travel time zweryfikowane: 08:11→08:32, 12:41→13:02, 15:46→16:09, 18:41→19:02 = ~21-23 min. Czwartek na rozkladzik.pl wygląda na bug (brak 08:11/18:41), traktujemy jak inne dni robocze.",
+      "schedule": {
+        "monday":    ["08:11", "12:41", "15:46", "18:41"],
+        "tuesday":   ["08:11", "12:41", "15:46", "18:41"],
+        "wednesday": ["08:11", "12:41", "15:46", "18:41"],
+        "thursday":  ["08:11", "12:41", "15:46", "18:41"],
+        "friday":    ["08:11", "12:41", "15:46", "18:41"],
+        "saturday":  ["08:11", "12:41", "15:41"],
+        "sunday":    ["12:41", "15:41"]
+      }
+    }
+  }
+}

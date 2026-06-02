@@ -1,0 +1,49 @@
+{
+  "_comment": "Koleje Dolnośląskie linia D11 Wrocław-Legnica-Lubin-Głogów. Stacja Gorzelin to przystanek na żądanie (oznacz konduktorowi). Travel min Gorzelin↔Lubin ≈ 7-8 min. Źródło: Z2-D1.1-H z 03.2026. Ważny 08.03.2026 - 13.06.2026.",
+  "operator": "Koleje Dolnośląskie",
+  "line": "D11",
+  "valid_from": "2026-03-08",
+  "valid_until": "2026-06-13",
+  "source_url": "https://kolejedolnoslaskie.pl/wp-content/uploads/2026/03/Z2-D1.1-H-Wroclaw-Glowny-Legnica-Glogow-1.pdf",
+  "live_search": {
+    "base": "https://kolejedolnoslaskie.pl/wyszukiwarka-polaczen/#wyniki-wyszukiwania//",
+    "stations": {
+      "gorzelin": { "id": "846568", "name": "Gorzelin N/Ż" },
+      "lubin":    { "id": "730054", "name": "Lubin" }
+    }
+  },
+  "directions": {
+    "toLubin": {
+      "label": "Gorzelin → Lubin",
+      "station_from": "Gorzelin",
+      "station_to": "Lubin",
+      "travel_minutes": 8,
+      "_note": "Pociąg jadący Wrocław Główny → Głogów. Gorzelin to przystanek na żądanie!",
+      "schedule": {
+        "monday":    ["04:27", "05:35", "06:48", "10:09", "12:16", "15:13", "16:30", "17:28", "21:30"],
+        "tuesday":   ["04:27", "05:35", "06:48", "10:09", "12:16", "15:13", "16:30", "17:28", "21:30"],
+        "wednesday": ["04:27", "05:35", "06:48", "10:09", "12:16", "15:13", "16:30", "17:28", "21:30"],
+        "thursday":  ["04:27", "05:35", "06:48", "10:09", "12:16", "15:13", "16:30", "17:28", "21:30"],
+        "friday":    ["04:27", "05:35", "06:48", "10:09", "12:16", "15:13", "16:30", "17:28", "21:30"],
+        "saturday":  ["04:27", "05:35", "06:48", "10:09", "12:16", "15:13", "16:30", "17:28", "21:30"],
+        "sunday":    ["04:27", "05:35", "06:48", "10:09", "12:16", "15:13", "16:30", "17:28", "21:30"]
+      }
+    },
+    "toGorzelin": {
+      "label": "Lubin → Gorzelin",
+      "station_from": "Lubin",
+      "station_to": "Gorzelin",
+      "travel_minutes": 7,
+      "_note": "Pociąg jadący Głogów → Wrocław Główny. Gorzelin to przystanek na żądanie — daj znak konduktorowi.",
+      "schedule": {
+        "monday":    ["05:00", "06:13", "07:03", "09:04", "11:33", "13:37", "14:56", "15:24", "16:55", "19:30", "20:41", "21:15", "22:41"],
+        "tuesday":   ["05:00", "06:13", "07:03", "09:04", "11:33", "13:37", "14:56", "15:24", "16:55", "19:30", "20:41", "21:15", "22:41"],
+        "wednesday": ["05:00", "06:13", "07:03", "09:04", "11:33", "13:37", "14:56", "15:24", "16:55", "19:30", "20:41", "21:15", "22:41"],
+        "thursday":  ["05:00", "06:13", "07:03", "09:04", "11:33", "13:37", "14:56", "15:24", "16:55", "19:30", "20:41", "21:15", "22:41"],
+        "friday":    ["05:00", "06:13", "07:03", "09:04", "11:33", "13:37", "14:56", "15:24", "16:55", "19:30", "20:41", "21:15", "22:41"],
+        "saturday":  ["06:13", "07:03", "09:04", "11:33", "13:37", "14:56", "15:24", "16:55", "19:30", "20:41", "21:15", "22:41"],
+        "sunday":    ["06:13", "07:03", "09:04", "11:33", "13:37", "14:56", "15:24", "16:55", "19:30", "20:41", "21:15", "22:41"]
+      }
+    }
+  }
+}

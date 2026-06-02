@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>Trasy — Gorzelin ↔ Lubin</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="now-row">
+      <div class="now" id="now">--:--</div>
+      <button id="hereBtn" class="here-btn" aria-label="Tu jestem">📍 Tu jestem</button>
+    </div>
+    <div class="location-tabs" id="locTabs" role="tablist" aria-label="Skąd wyruszasz"></div>
+  </header>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <main>
+    <p class="loc-from" id="locFrom">—</p>
+
+    <section class="card" id="busCard">
+      <header>
+        <h2><span class="emoji">🚌</span> Bus 105</h2>
+        <span class="meta" id="busStop">—</span>
+      </header>
+      <p class="walk">Dojście: <strong id="busWalk">—</strong> min · <a id="busLive" class="live-link" target="_blank" rel="noopener" hidden>rozkladzik.pl ↗</a></p>
+      <ul class="departures" id="busList"><li class="empty">Wczytywanie…</li></ul>
+    </section>
+
+    <section class="card" id="trainCard">
+      <header>
+        <h2><span class="emoji">🚆</span> Koleje Dolnośląskie</h2>
+        <span class="meta" id="trainStop">—</span>
+      </header>
+      <p class="walk">Dojście: <strong id="trainWalk">—</strong> min · <a id="kdLive" class="live-link" target="_blank" rel="noopener" hidden>sprawdź na KD ↗</a></p>
+      <ul class="departures" id="trainList"><li class="empty">Wczytywanie…</li></ul>
+    </section>
+
+    <section class="card" id="logCard" hidden>
+      <header><h2>Ostatnie pomiary</h2></header>
+      <ul id="logList"></ul>
+    </section>
+  </main>
+
+  <nav class="bottombar">
+    <button id="arrivedBtn" class="primary">Wychodzę 🚶</button>
+    <button id="settingsBtn" class="ghost" aria-label="Ustawienia">⚙</button>
+  </nav>
+
+  <template id="locEditorTpl">
+    <fieldset class="loc-edit">
+      <legend class="loc-edit-title">Lokalizacja</legend>
+      <label>Nazwa
+        <input class="loc-name-in" type="text" placeholder="np. Dom, Biuro">
+      </label>
+      <label>Miasto
+        <select class="loc-city-in">
+          <option value="Gorzelin">Gorzelin (→ Lubin)</option>
+          <option value="Lubin">Lubin (→ Gorzelin)</option>
+        </select>
+      </label>
+      <label>Adres / opis
+        <input class="loc-addr-in" type="text" placeholder="np. Drzymały 15, Lubin">
+      </label>
+      <div class="row">
+        <label>Min do busa
+          <input class="loc-bus-in" type="number" min="0" max="60" placeholder="—">
+        </label>
+        <label>Min do pociągu
+          <input class="loc-train-in" type="number" min="0" max="60" placeholder="—">
+        </label>
+      </div>
+      <div class="row">
+        <button type="button" class="loc-capture-btn ghost">📍 Zapisz pozycję</button>
+        <span class="loc-coords-label">brak pozycji</span>
+      </div>
+      <button type="button" class="loc-del-btn ghost danger">Usuń lokalizację</button>
+    </fieldset>
+  </template>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" id="settingsForm">
+      <h2>Ustawienia</h2>
+
+      <h3>Lokalizacje startowe</h3>
+      <p class="hint">Każda lokalizacja ma swoje czasy dojścia. Wybierasz ją zakładką na górze ekranu.</p>
+      <div id="cfgLocations"></div>
+      <button type="button" id="addLocationBtn" class="ghost">+ Dodaj lokalizację</button>
+
+      <hr>
+      <h3>Globalne</h3>
+      <label>Margines bezpieczeństwa (min)
+        <input type="number" id="cfgMargin" min="0" max="30" step="1" required>
+      </label>
+
+      <hr>
+      <h3>Nazwy przystanków / stacji</h3>
+      <label>Przystanek 105 (Gorzelin)
+        <input type="text" id="cfgBusStopGorzelin" placeholder="np. Gorzelin Pętla">
+      </label>
+      <label>Przystanek 105 (Lubin)
+        <input type="text" id="cfgBusStopLubin" placeholder="np. Lubin Dworzec">
+      </label>
+      <label>Stacja KD (Gorzelin)
+        <input type="text" id="cfgTrainStation" placeholder="np. Gorzelin">
+      </label>
+      <label>Stacja KD docelowa (Lubin)
+        <input type="text" id="cfgTrainTarget" placeholder="np. Lubin Główny">
+      </label>
+
+      <hr>
+      <h3>Kalibracja</h3>
+      <p class="hint">„Wychodzę" startuje timer; „Jestem na miejscu" zapisuje pomiar do logu. Po 3 pomiarach z tej samej lokalizacji apka zasugeruje korektę czasu dojścia.</p>
+      <label><input type="checkbox" id="cfgShowLog"> Pokaż log pomiarów</label>
+
+      <hr>
+      <h3>Dane rozkładu</h3>
+      <p class="hint" id="dataInfo">—</p>
+
+      <menu>
+        <button type="button" id="resetBtn" class="ghost danger">Wyczyść log</button>
+        <button value="cancel" class="ghost">Anuluj</button>
+        <button value="save" class="primary" id="saveBtn">Zapisz</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="hereDialog">
+    <form method="dialog" id="hereForm">
+      <h2>Twoja pozycja</h2>
+      <p class="hint" id="hereCoords">—</p>
+      <p id="hereIntro">Zapisać dla której lokalizacji?</p>
+      <menu class="vert" id="hereLocs"></menu>
+      <menu>
+        <button value="cancel" class="ghost">Anuluj</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="arrivedDialog">
+    <form method="dialog" id="arrivedForm">
+      <h2>Jestem na miejscu</h2>
+      <p>Gdzie dotarłeś?</p>
+      <menu class="vert">
+        <button value="bus" class="primary">🚌 Przystanek 105</button>
+        <button value="train" class="primary">🚆 Stacja KD</button>
+        <button value="cancel" class="ghost">Anuluj</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

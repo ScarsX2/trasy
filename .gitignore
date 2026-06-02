@@ -1,0 +1,12 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local Python venvs from extract_kd.py (if user creates one later)
+__pycache__/
+*.pyc
+.venv/
+venv/
