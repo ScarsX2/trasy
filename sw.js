@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSION = 'trasy-v6';
+const VERSION = 'trasy-v7';
 const SHELL = [
   './',
   './index.html',
