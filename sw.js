@@ -1,6 +1,6 @@
 'use strict';
 
-const VERSION = 'trasy-v7';
+const VERSION = 'trasy-v8';
 const SHELL = [
   './',
   './index.html',
@@ -30,6 +30,11 @@ self.addEventListener('install', (e) => {
       .then((cache) => precache(cache, [...SHELL, ...DATA]))
       .then(() => self.skipWaiting())
   );
+});
+
+// Allow the page to prompt an immediate takeover after user clicks "Odśwież".
+self.addEventListener('message', (e) => {
+  if (e.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {

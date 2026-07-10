@@ -1,5 +1,6 @@
 'use strict';
 
+const APP_VERSION = 'v8';
 const DAY_KEY = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const DAY_LABEL = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
 const WEEKDAY_KEYS = new Set(['monday', 'tuesday', 'wednesday', 'thursday', 'friday']);
@@ -374,6 +375,7 @@ function openSettings() {
   if (state.kd)  info.push(`KD: ${state.kd.valid_from || '—'}`);
   info.push(`pomiarów: ${state.log.length}`);
   document.getElementById('dataInfo').textContent = info.join(' · ');
+  document.getElementById('appInfo').textContent = `Wersja: ${APP_VERSION}`;
 
   if (typeof d.showModal === 'function') d.showModal();
   else d.setAttribute('open', '');
@@ -495,6 +497,18 @@ function setupSettings() {
     saveLog();
     savePending();
     renderAll();
+  });
+
+  document.getElementById('forceRefreshBtn').addEventListener('click', async (e) => {
+    e.preventDefault();
+    if (!confirm('Wywali wszystkie cache i przeładuje apkę. Config i log zostają. OK?')) return;
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const r of regs) await r.unregister();
+      const keys = await caches.keys();
+      for (const k of keys) await caches.delete(k);
+    } catch {}
+    location.reload();
   });
 }
 
@@ -685,11 +699,40 @@ function suggestCalibration(place, loc) {
   }
 }
 
-// === Service worker ===
+// === Service worker: register + auto-update prompt ===
 function registerSW() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    // 1) Force an immediate re-check of sw.js on every page load — beats
+    //    Chrome's 24 h HTTP cache for the SW script.
+    reg.update().catch(() => {});
+    setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+
+    // 2) When a new SW is found and finishes installing (with a controller
+    //    already present), it means an UPDATE is waiting. Prompt user.
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+          showToast('Nowa wersja apki 🔄 Kliknij by odświeżyć', 'info', 60000);
+          const toast = document.getElementById('toast');
+          if (toast) {
+            toast.style.cursor = 'pointer';
+            toast.onclick = () => { nw.postMessage('SKIP_WAITING'); };
+          }
+        }
+      });
+    });
+
+    // 3) When the new SW activates, reload once so the page picks up new shell.
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (reloaded) return;
+      reloaded = true;
+      location.reload();
+    });
+  }).catch(() => {});
 }
 
 // === Boot ===
